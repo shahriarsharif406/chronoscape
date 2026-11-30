@@ -29,6 +29,7 @@ async function boot() {
     });
     set({ tier: world.tierName });
     wireWorldEvents();
+    if (!matchMedia('(pointer: fine)').matches || !document.body.requestPointerLock) $('btn-walk').hidden = true;
   } catch (e) {
     world = null;
     console.warn('WebGL unavailable:', e && e.message);
@@ -190,6 +191,8 @@ canvas.addEventListener('dblclick', (e) => {
 });
 
 // ---------- buttons ----------
+$('btn-names').addEventListener('click', toggleNames);
+$('btn-walk').addEventListener('click', () => toggleWalk());
 $('btn-sample').addEventListener('click', () => { enterExplore(true); });
 $('btn-file').addEventListener('click', () => $('file').click());
 $('link-where').addEventListener('click', (e) => { e.preventDefault(); openSheet('help'); });
@@ -217,9 +220,11 @@ window.addEventListener('drop', (e) => {
 
 // ---------- keyboard ----------
 function toggleNames() {
+  if (!world) return;
   const v = !state.hideNames;
   set({ hideNames: v });
-  if (world) world.labels.setHidden(v);
+  world.labels.setHidden(v);
+  $('btn-names').setAttribute('aria-pressed', String(v));
   toast(v ? 'Names hidden (H)' : 'Names shown (H)', 'info', 1500);
 }
 async function toggleWalk() {

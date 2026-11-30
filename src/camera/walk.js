@@ -26,15 +26,31 @@ export class WalkRig {
     return !!document.body.requestPointerLock && !window.matchMedia('(pointer: coarse)').matches;
   }
 
-  async enter(fromCamera) {
+  /** Nearest gentle, dry, low spot to (x, z): spiral outward until slope and height look walkable. */
+  findStart(x, z) {
+    const hf = this.hf;
+    for (let r = 0; r <= 420; r += 12) {
+      const n = Math.max(1, Math.round((r * 2 * Math.PI) / 24));
+      for (let k = 0; k < n; k++) {
+        const a = (k / n) * Math.PI * 2;
+        const px = Math.max(-470, Math.min(470, x + Math.cos(a) * r)), pz = Math.max(-470, Math.min(470, z + Math.sin(a) * r));
+        const h = hf.heightAt(px, pz);
+        if (h > TERRAIN.water + 4 && h < 55 && hf.slopeAt(px, pz) > 0.94) return { x: px, z: pz };
+      }
+    }
+    return { x: 0, z: 0 };
+  }
+
+  async enter(fromCamera, lookAt) {
     if (this.active) return true;
     this._saved = { pos: this.camera.position.clone(), quat: this.camera.quaternion.clone() };
-    const dir = new THREE.Vector3(); fromCamera.getWorldDirection(dir);
-    this.yaw = Math.atan2(-dir.x, -dir.z);
-    this.pitch = -0.12;
     const p = this.camera.position;
-    p.x = Math.max(-480, Math.min(480, p.x * 0.6)); p.z = Math.max(-480, Math.min(480, p.z * 0.6));
-    p.y = this.eye(p.x, p.z);
+    const start = this.findStart(Math.max(-470, Math.min(470, p.x * 0.5)), Math.max(-470, Math.min(470, p.z * 0.5)));
+    p.x = start.x; p.z = start.z; p.y = this.eye(p.x, p.z);
+    // face the scene centre (or the orbit target) so mountains are in front of you
+    const tx = lookAt ? lookAt.x : 0, tz = lookAt ? lookAt.z : 0;
+    this.yaw = Math.atan2(-(tx - p.x), -(tz - p.z));
+    this.pitch = 0.05;
     this.camera.rotation.order = 'YXZ';
     this.active = true;
     document.addEventListener('mousemove', this._onMove);

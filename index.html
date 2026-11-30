@@ -28,7 +28,13 @@
   <button id="info-toggle" class="info-head" aria-expanded="false" aria-controls="info-body">
     <span id="info-dot" class="cdot"></span><span id="info-line">Tallest peak</span><span class="caret" aria-hidden="true"></span>
   </button>
-  <div id="info-body" hidden></div>
+  <div id="info-body" hidden>
+    <div id="info-list"></div>
+    <div class="tools">
+      <button id="btn-names" class="mini" aria-pressed="false" title="Hide names (H)">Hide names <kbd>H</kbd></button>
+      <button id="btn-walk" class="mini" title="Walk mode (F)">Walk <kbd>F</kbd></button>
+    </div>
+  </div>
 </aside>
 
 <section id="landing" class="chip card" data-overlay aria-labelledby="landing-q">

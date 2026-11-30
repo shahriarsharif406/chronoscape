@@ -11,6 +11,7 @@ export class Timeline {
     this.model = null; this.playing = false;
     this.slider.addEventListener('input', () => { this.setPlaying(false); this._emit(+this.slider.value); });
     this.play.addEventListener('click', () => this.setPlaying(!this.playing));
+    window.addEventListener('resize', () => this.drawSpark());
   }
   setModel(model, u) {
     this.model = model;

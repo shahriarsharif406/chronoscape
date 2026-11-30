@@ -147,6 +147,13 @@ export class World {
     return { x, z, y: this.hf.heightAt(x, z) };
   }
 
+  /** Client-pixel position of a peak's summit (used by tests and keyboard focus). */
+  projectPeak(slot) {
+    const p = this.peakPoint(slot);
+    const v = new THREE.Vector3(p.x, p.y, p.z).project(this.camera);
+    return { x: ((v.x + 1) / 2) * window.innerWidth, y: ((1 - v.y) / 2) * window.innerHeight, visible: v.z < 1 };
+  }
+
   focusPeak(slot) {
     const p = this.peakPoint(slot);
     this.rig.focusOn(p.x, Math.max(p.y, 30), p.z, 300, this.reduced);
@@ -155,7 +162,7 @@ export class World {
   async enterWalk() {
     if (!this.walk || !WalkRig.supported()) return false;
     this.rig.controls.enabled = false;
-    const ok = await this.walk.enter(this.camera);
+    const ok = await this.walk.enter(this.camera, this.rig.controls.target);
     if (!ok) this.rig.controls.enabled = true;
     return ok;
   }

@@ -30,7 +30,7 @@ export function showProgress(text) {
 export class InfoChip {
   constructor() {
     this.root = $('info'); this.toggle = $('info-toggle'); this.body = $('info-body');
-    this.line = $('info-line'); this.dot = $('info-dot');
+    this.line = $('info-line'); this.dot = $('info-dot'); this.list = $('info-list');
     this.model = null; this.top = []; this.sel = null; this.hover = null;
     this.toggle.addEventListener('click', () => this.setOpen(this.body.hidden));
   }
@@ -57,7 +57,7 @@ export class InfoChip {
       const h = document.createElement('span'); h.className = 'hr'; h.textContent = fmtHours(sl.minutes);
       li.append(d, n, h); ul.appendChild(li);
     });
-    this.body.replaceChildren(ul);
+    this.list.replaceChildren(ul);
     const pick = hover ?? selected;
     if (pick != null) {
       const sl = m.slots[pick];
@@ -70,7 +70,7 @@ export class InfoChip {
         r.textContent = `${sl.rabbit.count} rabbit hole${sl.rabbit.count > 1 ? 's' : ''}`;
         div.appendChild(r);
       }
-      this.body.appendChild(div);
+      this.list.appendChild(div);
     }
   }
   rangeText(model) { return `${fmtDate(model.range.start)} to ${fmtDate(model.range.end)}`; }

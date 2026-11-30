@@ -5,7 +5,7 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "test": "node --test tests/logic.test.mjs",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/logic.test.mjs",
     "fixtures": "python3 fixtures/make_fixtures.py",
     "e2e": "python3 tests/e2e.py",
     "serve": "python3 -m http.server 8080"

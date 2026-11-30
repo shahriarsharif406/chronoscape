@@ -64,6 +64,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #info-body li .hr { color: var(--muted); font-variant-numeric: tabular-nums; }
 #info-body .sel { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--edge); color: var(--muted); }
 #info-body .sel b { color: var(--text); }
+#info-body .tools { display: flex; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--edge); }
+.mini { flex: 1; border: 1px solid var(--edge); background: rgba(255, 246, 230, .12); border-radius: 8px; padding: 4px 6px; font-size: 11.5px; font-weight: 600; }
+.mini:hover { background: rgba(255, 246, 230, .22); }
+.mini[aria-pressed="true"] { background: var(--gold); color: #3a2a00; border-color: transparent; }
+.mini kbd { font: 600 10px inherit; opacity: .7; margin-left: 2px; }
 #info-body .rabbit { color: var(--coral); font-weight: 600; }
 
 #timeline { bottom: 12px; left: 50%; transform: translateX(-50%); width: min(720px, calc(100vw - 24px)); height: 44px; padding: 0 12px 0 6px; display: flex; align-items: center; gap: 8px; border-radius: 14px; }
@@ -112,6 +117,11 @@ body.landing #privacy-note { bottom: 14px; }
 #fallback ol { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; }
 
 @media (max-width: 560px) {
+  .card { width: min(300px, calc(100vw - 24px)); padding: 12px 14px 10px; }
+  .card h1 { font-size: 15px; margin-bottom: 8px; }
+  .card .btn { padding: 6px 10px; font-size: 12px; }
+  .card p.small { margin-top: 5px; font-size: 11px; }
+  #title { padding: 5px 9px; }
   #date { min-width: 78px; font-size: 11px; }
   #subtitle { display: none; }
 }
