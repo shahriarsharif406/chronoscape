@@ -176,7 +176,9 @@ with sync_playwright() as p:
     pg.screenshot(path=str(SHOTS / '08-focus-peak.png'))
 
     # ---- walk mode ----
+    pg.evaluate("() => __chronoscape.world.rig.home()"); pg.wait_for_timeout(800)
     pg.keyboard.press('f'); pg.wait_for_timeout(1500)
+    pg.screenshot(path=str(SHOTS / '09a-walk-start.png'))
     walking = pg.evaluate("() => __chronoscape.state.walk")
     if walking:
         pg.keyboard.down('w'); pg.wait_for_timeout(1500); pg.keyboard.up('w')

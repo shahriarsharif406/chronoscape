@@ -108,7 +108,7 @@ body.landing #privacy-note { bottom: 14px; }
 #sheet p.hot { color: var(--text); background: rgba(255, 194, 51, .16); border: 1px solid var(--edge); padding: 8px 10px; border-radius: 10px; }
 #sheet table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
 #sheet th { text-align: left; color: var(--gold); font-weight: 600; padding: 5px 8px 5px 0; vertical-align: top; white-space: nowrap; }
-#sheet td { padding: 5px 0; border-top: 1px solid rgba(255, 194, 51, .2); word-break: break-all; }
+#sheet td { padding: 5px 0; border-top: 1px solid rgba(255, 194, 51, .2); overflow-wrap: anywhere; }
 #sheet th { border-top: 1px solid rgba(255, 194, 51, .2); }
 #sheet code { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); }
 #sheet kbd { font: 600 11px inherit; background: rgba(255, 246, 230, .16); border: 1px solid var(--edge); padding: 1px 6px; border-radius: 5px; }
