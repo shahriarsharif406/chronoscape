@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'">
+<title>ChronoScape: your browsing history as a landscape</title>
+<meta name="description" content="Drop a browser history file and walk through it. Sites become mountains, rabbit holes become sharp peaks, and a time slider grows and erodes the land. 100% local.">
+<meta name="theme-color" content="#064E54">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23064E54'/%3E%3Cpath d='M3 24 12 10l5 7 4-5 8 12z' fill='%23FFC233'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="3D landscape built from browsing history. Use the timeline to change the date."></canvas>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+<header id="title" class="chip" data-overlay>
+  <span class="logo" aria-hidden="true"></span><strong>ChronoScape</strong><span id="subtitle" class="muted"></span>
+</header>
+
+<nav id="icons" class="chip icons" data-overlay aria-label="Tools">
+  <button id="btn-about" class="icon" aria-label="About ChronoScape" title="About">i</button>
+  <button id="btn-help" class="icon" aria-label="Help and file locations (?)" title="Help (?)">?</button>
+  <button id="btn-full" class="icon" aria-label="Toggle fullscreen" title="Fullscreen">&#x26F6;</button>
+</nav>
+
+<aside id="info" class="chip" data-overlay aria-label="Peaks" hidden>
+  <button id="info-toggle" class="info-head" aria-expanded="false" aria-controls="info-body">
+    <span id="info-dot" class="cdot"></span><span id="info-line">Tallest peak</span><span class="caret" aria-hidden="true"></span>
+  </button>
+  <div id="info-body" hidden></div>
+</aside>
+
+<section id="landing" class="chip card" data-overlay aria-labelledby="landing-q">
+  <h1 id="landing-q">What if your browsing history were a landscape?</h1>
+  <div class="row">
+    <button id="btn-sample" class="btn primary">Explore a sample</button>
+    <button id="btn-file" class="btn">Use my history file</button>
+  </div>
+  <p class="small">or drop the file anywhere &middot; <a href="#" id="link-where">Where&rsquo;s my file?</a></p>
+  <p class="small privacy">Everything stays in your browser. Nothing is uploaded.</p>
+</section>
+
+<div id="timeline" class="chip" data-overlay hidden>
+  <button id="btn-play" class="icon play" aria-label="Play timeline (Space)" title="Play (Space)"></button>
+  <div class="slider-wrap">
+    <canvas id="spark" width="400" height="22" aria-hidden="true"></canvas>
+    <input id="slider" type="range" min="0" max="25" step="0.01" value="25" aria-label="Date. Drag to grow and erode the landscape.">
+  </div>
+  <output id="date" for="slider">&nbsp;</output>
+</div>
+
+<p id="privacy-note" data-overlay>Nothing leaves your browser</p>
+<button id="skip" class="chip small-btn" data-overlay hidden>Skip intro</button>
+<div id="walk-hint" class="chip small-btn" data-overlay hidden>WASD move &middot; mouse look &middot; Esc exit</div>
+<div id="progress" class="chip" data-overlay hidden role="status"></div>
+<div id="toasts" aria-live="assertive"></div>
+<div id="drop" hidden>Drop your history file</div>
+
+<div id="sheet-bg" hidden></div>
+<section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden tabindex="-1">
+  <button id="sheet-close" class="icon" aria-label="Close">&times;</button>
+  <div id="sheet-body"></div>
+</section>
+
+<section id="fallback" class="chip card" hidden role="alert">
+  <h1>3D is not available here</h1>
+  <p class="small">ChronoScape needs WebGL. Try Chrome, Edge, Firefox or Safari with hardware acceleration on.</p>
+  <ol id="fallback-list"></ol>
+</section>
+
+<input id="file" type="file" hidden aria-label="Choose a history file">
+<script type="module" src="src/main.js"></script>
+<noscript><p style="padding:2rem;color:#FFF6E6">ChronoScape needs JavaScript.</p></noscript>
+</body>
+</html>

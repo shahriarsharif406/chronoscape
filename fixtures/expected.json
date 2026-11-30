@@ -1,0 +1,44 @@
+{
+ "chrome": {
+  "file": "chrome-history-tiny",
+  "kept": 45,
+  "first": 1791194400,
+  "last": 1791208300,
+  "domains": {
+   "github.com": 12,
+   "youtube.com": 10,
+   "google.com": 8,
+   "bbc.co.uk": 5,
+   "wikipedia.org": 6,
+   "stackoverflow.com": 4
+  },
+  "firstDomain": "github.com",
+  "firstDur": 30
+ },
+ "firefox": {
+  "file": "places.sqlite",
+  "kept": 29,
+  "first": 1678784400,
+  "last": 1678790300,
+  "domains": {
+   "mozilla.org": 8,
+   "reddit.com": 7,
+   "amazon.com": 5,
+   "x.com": 4,
+   "wikipedia.org": 5
+  }
+ },
+ "takeout": {
+  "file": "takeout-history.json",
+  "kept": 24,
+  "first": 1794297600,
+  "last": 1794307320,
+  "domains": {
+   "nytimes.com": 6,
+   "medium.com": 5,
+   "github.com": 4,
+   "google.com": 5,
+   "coursera.org": 4
+  }
+ }
+}

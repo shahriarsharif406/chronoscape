@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ChronoScape tests</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="styles.css">
+<style>body{overflow:auto;padding:16px;background:#064E54} #out{font:13px/1.6 ui-monospace,monospace} .ok{color:#2EE6A8}.bad{color:#FF6B4A;font-weight:700}</style></head>
+<body><h2>ChronoScape in-browser tests</h2><p>Pure-logic checks run in this browser. The full suite is <code>node --test tests/logic.test.mjs</code>.</p><div id="out"></div>
+<script src="src/ingest/normalize.js"></script>
+<script type="module" src="tests/browser-tests.js"></script></body></html>
