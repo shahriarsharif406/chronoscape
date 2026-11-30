@@ -64,7 +64,7 @@ None. The only code not written for this project is the vendored libraries liste
 
 ## Related work
 
-Ritgard, code-city and RepoLens turn repositories or code into spatial views. We found nothing that turns personal browsing history into a landscape locally in the browser.
+CodeCity (Richard Wettel) and its many successors turn source code into 3D cities. *History City*, a 2020 student project from CMU's Experimental Capture course, turned browsing history into a city-like visualization. ChronoScape's own angle is a time-animated landscape (growth and erosion), rabbit-hole detection, and parsing the raw browser files entirely inside the tab.
 
 ## License
 
