@@ -28,22 +28,23 @@ function paint(g, hex) {
 }
 
 function pineGeometry() {
-  const trunk = new THREE.CylinderGeometry(0.55, 0.8, 4, 5); trunk.translate(0, 2, 0);
-  const c1 = new THREE.ConeGeometry(4.6, 9, 7); c1.translate(0, 8, 0);
-  const c2 = new THREE.ConeGeometry(3.6, 8, 7); c2.translate(0, 13, 0);
-  const c3 = new THREE.ConeGeometry(2.4, 7, 7); c3.translate(0, 18, 0);
-  return merge([paint(trunk, '#5b3d27'), paint(c1, '#2f6a35'), paint(c2, '#3a7a3a'), paint(c3, '#4a8a3f')]);
+  // Slim spruce silhouette (open-ended parts: the caps are never seen and cost ~40% of the triangles).
+  const trunk = new THREE.CylinderGeometry(0.35, 0.55, 4, 5, 1, true); trunk.translate(0, 2, 0);
+  const c1 = new THREE.ConeGeometry(3.3, 9, 7, 1, true); c1.translate(0, 7.5, 0);
+  const c2 = new THREE.ConeGeometry(2.6, 8, 7, 1, true); c2.translate(0, 12, 0);
+  const c3 = new THREE.ConeGeometry(1.7, 7, 7, 1, true); c3.translate(0, 16.5, 0);
+  return merge([paint(trunk, '#4a3324'), paint(c1, '#24502c'), paint(c2, '#2c5d31'), paint(c3, '#386b37')]);
 }
 
 function rockGeometry(seed) {
-  const g = new THREE.IcosahedronGeometry(1, 1);
+  const g = new THREE.IcosahedronGeometry(1, 2);
   const rnd = mulberry32(seed), p = g.attributes.position;
   const cache = new Map();
   for (let i = 0; i < p.count; i++) {
     const key = `${p.getX(i).toFixed(3)},${p.getY(i).toFixed(3)},${p.getZ(i).toFixed(3)}`;
-    if (!cache.has(key)) cache.set(key, 0.72 + rnd() * 0.5);
+    if (!cache.has(key)) cache.set(key, 0.8 + rnd() * 0.32);
     const f = cache.get(key);
-    p.setXYZ(i, p.getX(i) * f * 1.15, p.getY(i) * f * 0.8, p.getZ(i) * f);
+    p.setXYZ(i, p.getX(i) * f * 1.2, Math.max(-0.35, p.getY(i)) * f * 0.62, p.getZ(i) * f * 0.95);
   }
   g.computeVertexNormals();
   return g;
@@ -61,7 +62,7 @@ export class Vegetation {
     this.treeMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, flatShading: true, envMapIntensity: 0.4 });
     this.trees = new THREE.InstancedMesh(pineGeometry(), this.treeMat, this.treeCap);
     this.trees.frustumCulled = false; this.trees.name = 'trees';
-    this.rockMat = new THREE.MeshStandardMaterial({ color: 0x8c7d6c, roughness: 0.95, flatShading: true, envMapIntensity: 0.35 });
+    this.rockMat = new THREE.MeshStandardMaterial({ color: 0x8e8983, roughness: 0.95, flatShading: true, envMapIntensity: 0.35 });
     this.rocks = new THREE.InstancedMesh(rockGeometry(11), this.rockMat, this.rockCap);
     this.rocks.frustumCulled = false; this.rocks.name = 'rocks';
     this.group = new THREE.Group();
@@ -92,13 +93,13 @@ export class Vegetation {
       if (y < wl + 3 || y > 100) continue;
       if (hf.forestMask(x, z) < 0.52) continue;
       if (hf.slopeAt(x, z) < 0.9) continue;
-      const s = T[i * 5 + 2] * (1 - 0.35 * Math.max(0, (y - 55) / 50));
+      const s = 0.72 * T[i * 5 + 2] * (1 - 0.35 * Math.max(0, (y - 55) / 50));
       this._p.set(x, y - 0.4, z);
       this._q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, T[i * 5 + 3]);
       this._s.set(s, s * (0.9 + T[i * 5 + 4] * 0.35), s);
       this._m.compose(this._p, this._q, this._s);
       this.trees.setMatrixAt(n, this._m);
-      this._c.setHSL(0.27 + (T[i * 5 + 4] - 0.5) * 0.06, 0.35 + T[i * 5 + 4] * 0.15, 0.52 + (T[i * 5 + 4] - 0.5) * 0.25);
+      this._c.setHSL(0.25 + (T[i * 5 + 4] - 0.5) * 0.08, 0.3 + T[i * 5 + 4] * 0.2, 0.55 + (T[i * 5 + 4] - 0.5) * 0.3);
       this.trees.setColorAt(n, this._c);
       n++;
     }
@@ -113,9 +114,9 @@ export class Vegetation {
       const y = hf.heightAt(x, z);
       if (y < wl + 1.5 || y > 150) continue;
       const sl = hf.slopeAt(x, z);
-      if (sl > 0.93 && y < 70) continue; // rocks favour steep or high ground
-      const s = 2.2 + R[i * 5 + 2] * 4.5;
-      this._p.set(x, y + s * 0.15, z);
+      if (sl > 0.86 && y < 80) continue; // boulders only on steep or high ground, never strewn over meadows
+      const s = 1.3 + R[i * 5 + 2] * 2.4;
+      this._p.set(x, y - s * 0.12, z);
       this._q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, R[i * 5 + 3]);
       this._s.set(s, s, s);
       this._m.compose(this._p, this._q, this._s);

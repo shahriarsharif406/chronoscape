@@ -11,7 +11,7 @@ export function detectTier(glRendererName = '') {
 
 export const TIERS = {
   high: { grid: 256, trees: 2500, rocks: 400, pixelRatio: 1.5 },
-  low: { grid: 160, trees: 900, rocks: 400, pixelRatio: 1 },
+  low: { grid: 160, trees: 1400, rocks: 400, pixelRatio: 1 }, // pines are ~31 triangles each
 };
 
 // Calls onSlow() once if the average frame time stays above ~42ms (below ~24fps) for `seconds`.

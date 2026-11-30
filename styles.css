@@ -44,6 +44,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card a { color: var(--gold); }
 .card .privacy { color: var(--mint); }
 @keyframes pop { from { opacity: 0; transform: translate(-50%, -46%) scale(.97); } to { opacity: 1; transform: translate(-50%, -50%); } }
+/* The landing card sits low, over the sea, so the island and its peaks stay fully visible behind it. */
+#landing { top: auto; bottom: max(28px, 4vh); transform: translateX(-50%); animation-name: popLow; }
+@keyframes popLow { from { opacity: 0; transform: translate(-50%, 8px) scale(.97); } to { opacity: 1; transform: translateX(-50%); } }
 
 .btn { border: 1px solid var(--edge); background: rgba(255, 246, 230, 0.12); padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 13px; transition: transform .2s var(--ease), background .2s; }
 .btn:hover { background: rgba(255, 246, 230, 0.22); }

@@ -95,8 +95,9 @@ export class Heightfield {
             const rid = noise.ridged(x * 0.013 + s * 3.1, z * 0.013 - s * 1.7, 4);
             const soft = noise.fbm(x * 0.02 + 5, z * 0.02 + 5, 3);
             // craggy ridges scale with rabbit-hole sharpness; plain mounds stay rounded
-            const rough = 0.92 + sharp * (rid * 1.3 - 0.45) + (1 - sharp) * (soft - 0.5) * 0.22;
-            shape = Math.pow(g, 1 + 0.5 * sharp) * Math.max(0, rough);
+            // every mountain gets ridges and gullies; rabbit-hole sharpness makes them craggier
+            const rough = 0.9 + (0.4 + 0.6 * sharp) * (rid * 1.3 - 0.45) + (soft - 0.5) * 0.2;
+            shape = Math.pow(g, 1.3 + 0.5 * sharp) * Math.max(0, rough); // >1 exponent: tapered summits, not domes
           }
           if (shape > 0.004) { idx.push(r * N + c); val.push(shape); }
         }

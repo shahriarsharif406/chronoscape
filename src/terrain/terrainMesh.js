@@ -8,7 +8,7 @@ const C = (hex) => new THREE.Color(hex);
 const PAL = {
   seabed: C('#1F8F91'), wetSand: C('#B79A6E'), sand: C('#E3C68F'), foam: C('#FFF1D6',),
   grassLow: C('#5E8F35'), grass: C('#78A83A'), meadow: C('#B4B64F'), forest: C('#2F6B30'),
-  rock: C('#8D7B68'), rockDark: C('#6A5A4D'), snow: C('#F6EBDD'),
+  rock: C('#8C857C'), rockDark: C('#5F5953'), snow: C('#F7F2EA'),
 };
 
 function makeDetailTexture() {
@@ -148,13 +148,13 @@ export class TerrainMesh {
         const rockT = Math.max(smoothstep(0.16, 0.34, slope), smoothstep(88, 118, y + (n1 - 0.5) * 24));
         tmp.lerp(slope > 0.3 ? PAL.rockDark : PAL.rock, rockT * 0.95);
         // noisy snowline
-        const line = 138 + (n1 - 0.5) * 36;
+        const line = 120 + (n1 - 0.5) * 30;
         const snow = smoothstep(line, line + 12, y) * (1 - smoothstep(0.28, 0.5, slope) * 0.55);
         tmp.lerp(PAL.snow, snow);
       }
-      // category tint (12%) on land
+      // category tint on land (kept subtle so grass never looks dyed)
       if (y > wl) {
-        const k = 0.12 * smoothstep(wl, wl + 6, y);
+        const k = 0.08 * smoothstep(wl, wl + 6, y);
         tmp.r += (tint[i * 3] - tmp.r) * k; tmp.g += (tint[i * 3 + 1] - tmp.g) * k; tmp.b += (tint[i * 3 + 2] - tmp.b) * k;
       }
       // fake ambient occlusion from local concavity

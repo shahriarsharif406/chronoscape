@@ -19,10 +19,17 @@ export class OrbitRig {
     this.home();
   }
 
+  /** Home framing: closer on wide screens so the island fills the view, further back on portrait phones. */
+  homeView() {
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    const R = aspect >= 1.2 ? 700 : aspect >= 0.8 ? 780 : 900;
+    return { R, h: R * 0.39 };
+  }
+
   home() {
-    const R = 820;
-    this.camera.position.set(Math.sin(HOME_AZ) * R, 330, Math.cos(HOME_AZ) * R);
-    this.controls.target.set(0, 35, 0);
+    const { R, h } = this.homeView();
+    this.camera.position.set(Math.sin(HOME_AZ) * R, h, Math.cos(HOME_AZ) * R);
+    this.controls.target.set(0, 28, 0);
     this.controls.update();
   }
 
@@ -58,11 +65,12 @@ export class OrbitRig {
     if (this.intro) {
       const it = this.intro; it.t += dt;
       const k = Math.min(1, it.t / it.dur), e = ease(k);
+      const hv = this.homeView();
       const az = HOME_AZ - 1.1 * (1 - e);
-      const R = 1050 - 230 * e;
-      const h = 70 + 260 * e;
+      const R = hv.R * 1.28 - hv.R * 0.28 * e;
+      const h = 70 + (hv.h - 70) * e;
       this.camera.position.set(Math.sin(az) * R, h, Math.cos(az) * R);
-      c.target.set(0, 12 + 23 * e, 0);
+      c.target.set(0, 12 + 16 * e, 0);
       this.camera.lookAt(c.target);
       if (k >= 1) this.skipIntro();
       return;
