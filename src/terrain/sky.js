@@ -46,7 +46,12 @@ export function setupSky(scene, renderer) {
   const hemi = new THREE.HemisphereLight(0xffd9b0, 0x6b7f5a, 0.85);
   scene.add(hemi);
 
-  // environment map from the sky (one-time cost)
+  const rt = makeEnv(scene, renderer, u);
+  return { sky, haze, sunDir: sun, dir, hemi, envTarget: rt };
+}
+
+/** Environment map rendered from the sky (one-time cost; re-run after a WebGL context restore). */
+export function makeEnv(scene, renderer, u) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
   const envSky = new Sky();
@@ -57,6 +62,5 @@ export function setupSky(scene, renderer) {
   scene.environment = rt.texture;
   envSky.geometry.dispose(); envSky.material.dispose();
   pmrem.dispose();
-
-  return { sky, haze, sunDir: sun, dir, hemi, envTarget: rt };
+  return rt;
 }

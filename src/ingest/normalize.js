@@ -22,6 +22,7 @@
   const BAD_TLDS = /\.(local|localhost|internal|lan|home|corp|test|invalid|example)$/;
   const IPV4 = /^\d{1,3}(\.\d{1,3}){3}$/;
   const STRIP_PREFIX = /^(www\d?|m|mobile|amp)\./;
+  const VALID_HOST = /^[a-z0-9_-]+(\.[a-z0-9_-]+)+$/;
 
   /** Extract the lowercase host from an http(s) URL, or null. */
   function extractHost(url) {
@@ -70,6 +71,7 @@
     let host = extractHost(url);
     if (!host) return null;
     if (host.indexOf('.') < 0) return null; // localhost, intranet single-label hosts
+    if (!VALID_HOST.test(host)) return null; // browsers store hosts as ASCII/punycode; anything else is junk
     if (IPV4.test(host) || BAD_TLDS.test(host)) return null;
     let prev;
     do {

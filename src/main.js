@@ -29,6 +29,8 @@ async function boot() {
     });
     set({ tier: world.tierName });
     wireWorldEvents();
+    canvas.addEventListener('webglcontextlost', () => toast('Graphics were reset by the browser. Restoring…', 'info', 4000));
+    canvas.addEventListener('webglcontextrestored', () => { if (world) setTimeout(() => world.restoreContext(), 0); });
     if (!matchMedia('(pointer: fine)').matches || !document.body.requestPointerLock) $('btn-walk').hidden = true;
   } catch (e) {
     world = null;
@@ -64,8 +66,15 @@ function loadVisits(visits, source) {
 }
 
 // ---------- timeline + info ----------
+let pendingU = 0, weekRaf = 0;
 const timeline = new Timeline({
-  onChange: (u) => { set({ u }); if (world) world.setWeek(u); },
+  // coalesce slider input to one terrain update per frame
+  onChange: (u) => {
+    set({ u });
+    if (!world) return;
+    pendingU = u;
+    if (!weekRaf) weekRaf = requestAnimationFrame(() => { weekRaf = 0; world.setWeek(pendingU); });
+  },
   onPlayState: (p) => set({ playing: p }),
 });
 

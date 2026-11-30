@@ -35,7 +35,7 @@ export class WalkRig {
         const a = (k / n) * Math.PI * 2;
         const px = Math.max(-470, Math.min(470, x + Math.cos(a) * r)), pz = Math.max(-470, Math.min(470, z + Math.sin(a) * r));
         const h = hf.heightAt(px, pz);
-        if (h > TERRAIN.water + 4 && h < 55 && hf.slopeAt(px, pz) > 0.94) return { x: px, z: pz };
+        if (h > TERRAIN.water + 4 && h < 55 && hf.slopeAt(px, pz) > 0.94 && hf.forestMask(px, pz) < 0.48) return { x: px, z: pz }; // open meadow, not inside a forest
       }
     }
     return { x: 0, z: 0 };

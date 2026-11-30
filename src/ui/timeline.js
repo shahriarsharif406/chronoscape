@@ -61,6 +61,8 @@ export class Timeline {
     cv.width = Math.max(40, Math.round(r.width * dpr)); cv.height = Math.round(22 * dpr);
     this._geom = { w: cv.width, h: cv.height };
     this._pts = m.totalE; this._max = Math.max(...m.totalE) || 1;
+    // scale between min and max so week-to-week change is visible (decayed totals vary only a little)
+    this._min = Math.min(...m.totalE) * 0.85; if (this._max - this._min < 1e-6) this._min = 0;
     this.drawMarker(this.value);
   }
   drawMarker(u) {
@@ -69,7 +71,7 @@ export class Timeline {
     g.clearRect(0, 0, w, h);
     const n = m.weeks, pad = 8; // slider thumb inset
     const X = (i) => pad + (i / Math.max(1, n - 1)) * (w - pad * 2);
-    const Y = (v) => h - 2 - (v / this._max) * (h - 5);
+    const Y = (v) => h - 2 - ((v - this._min) / (this._max - this._min)) * (h - 5);
     g.beginPath(); g.moveTo(X(0), h);
     for (let i = 0; i < n; i++) g.lineTo(X(i), Y(this._pts[i]));
     g.lineTo(X(n - 1), h); g.closePath();

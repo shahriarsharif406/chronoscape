@@ -39,10 +39,13 @@ test('normalizeUrl: schemes, hosts, prefixes, aliases', () => {
     ['https://user:pw@www.example.net/', 'example.net'],
     ['https://www.buet.ac.bd/', 'buet.ac.bd'],
     ['https://www.mof.gov.bd/', 'mof.gov.bd'],
+    ['https://xn--mgbh0fb.xn--kgbechtv/', 'xn--mgbh0fb.xn--kgbechtv'],
+    ['https://my_site.blogspot.com/', 'blogspot.com'],
   ];
   for (const [u, want] of cases) assert.equal(N.normalizeUrl(u), want, u);
   const drops = ['http://localhost:3000/x', 'https://192.168.1.5/', 'http://127.0.0.1/', 'chrome-extension://abc/p.html',
-    'file:///x.pdf', 'ftp://example.org/x', 'about:blank', 'chrome://settings', 'https://printer.local/', 'http://intranet/', 'https://[::1]/', '', null];
+    'file:///x.pdf', 'ftp://example.org/x', 'about:blank', 'chrome://settings', 'https://printer.local/', 'http://intranet/', 'https://[::1]/', '', null,
+    'http://<img src=x onerror=alert(1)>.com/a', 'https://"><svg onload=1>.org/', 'https://a..b.com/', 'https://bad host.com/'];
   for (const u of drops) assert.equal(N.normalizeUrl(u), null, String(u));
 });
 

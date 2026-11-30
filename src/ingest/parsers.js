@@ -82,10 +82,10 @@
   }
 
   const CHROME_SQL =
-    'SELECT v.visit_time/1000000 - 11644473600 AS t, u.url, u.title, v.visit_duration/1000000.0 AS dur ' +
+    'SELECT v.visit_time/1000000 - 11644473600 AS t, u.url, v.visit_duration/1000000.0 AS dur ' +
     'FROM visits v JOIN urls u ON u.id=v.url WHERE v.visit_time>0 ORDER BY v.visit_time';
   const FIREFOX_SQL =
-    'SELECT hv.visit_date/1000000 AS t, p.url, p.title FROM moz_historyvisits hv ' +
+    'SELECT hv.visit_date/1000000 AS t, p.url FROM moz_historyvisits hv ' +
     'JOIN moz_places p ON p.id=hv.place_id WHERE hv.visit_date>0 ORDER BY hv.visit_date';
 
   function runQuery(db, sql, sink, hasDur, onProgress) {
@@ -94,7 +94,7 @@
     try {
       while (stmt.step()) {
         const r = stmt.get();
-        sink.add(r[0], r[1], hasDur ? r[3] : 0);
+        sink.add(r[0], r[1], hasDur ? r[2] : 0); // titles are never read: less memory, and no page titles touched
         if (sink.rows % 20000 === 0 && onProgress) onProgress(sink.rows);
       }
     } catch (e) {

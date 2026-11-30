@@ -5,7 +5,7 @@ import { TerrainMesh } from './terrain/terrainMesh.js';
 import { Water } from './terrain/water.js';
 import { Vegetation } from './terrain/vegetation.js';
 import { Labels } from './terrain/labels.js';
-import { setupSky } from './terrain/sky.js';
+import { setupSky, makeEnv } from './terrain/sky.js';
 import { OrbitRig } from './camera/orbit.js';
 import { WalkRig } from './camera/walk.js';
 import { topAt } from './model/aggregate.js';
@@ -191,6 +191,13 @@ export class World {
     if (hf) this.labels.update(this.layout, this.camera);
     this.water.update(this.t, this.reduced);
     this.renderer.render(this.scene, this.camera);
+  }
+
+  /** After a WebGL context restore: re-render the sky environment map and rebuild GPU-side terrain buffers. */
+  restoreContext() {
+    if (this.skyParts.envTarget) this.skyParts.envTarget.dispose();
+    this.skyParts.envTarget = makeEnv(this.scene, this.renderer, this.skyParts.sky.material.uniforms);
+    if (this.model) this._buildTerrain(this.u ?? this.model.weeks - 1);
   }
 
   stats() {
