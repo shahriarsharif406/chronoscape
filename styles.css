@@ -60,6 +60,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cdot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); flex: none; box-shadow: 0 0 0 2px rgba(255, 246, 230, .25); }
 .caret { width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; margin-right: 2px; }
 .info-head[aria-expanded="true"] .caret { transform: rotate(-135deg); }
+#info-body .hdr { font-size: 10.5px; color: var(--muted); margin: 2px 0 2px; }
 #info-body { padding: 2px 10px 9px; font-size: 12px; max-height: 40vh; overflow: auto; }
 #info-body ul { list-style: none; margin: 0; padding: 0; }
 #info-body li { display: flex; align-items: center; gap: 7px; padding: 3px 0; }

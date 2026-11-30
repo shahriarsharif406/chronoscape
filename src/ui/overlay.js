@@ -48,6 +48,8 @@ export class InfoChip {
     const s = m.slots[lead];
     this.line.textContent = (hover != null || selected != null ? '' : 'Tallest: ') + s.name;
     this.dot.style.background = CATS[s.cat].color;
+    const hdr = document.createElement('div'); hdr.className = 'hdr';
+    hdr.textContent = 'Tallest at this date · total time';
     const ul = document.createElement('ul');
     top.slice(0, 5).forEach(([k]) => {
       const sl = m.slots[k];
@@ -57,7 +59,7 @@ export class InfoChip {
       const h = document.createElement('span'); h.className = 'hr'; h.textContent = fmtHours(sl.minutes);
       li.append(d, n, h); ul.appendChild(li);
     });
-    this.list.replaceChildren(ul);
+    this.list.replaceChildren(hdr, ul);
     const pick = hover ?? selected;
     if (pick != null) {
       const sl = m.slots[pick];
